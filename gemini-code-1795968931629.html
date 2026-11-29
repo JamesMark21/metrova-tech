@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METROVA.TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #05060a;
+      --royal-blue: #1d6ff2;
+      --royal-blue-glow: rgba(29, 111, 242, 0.35);
+      --champagne-gold: #e6c687;
+      --champagne-gold-soft: rgba(230, 198, 135, 0.16);
+      --glass-surface: rgba(18, 21, 30, 0.62);
+      --glass-surface-elevated: rgba(24, 28, 40, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-gold: rgba(230, 198, 135, 0.38);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(29, 111, 242, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(230, 198, 135, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(29, 111, 242, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #05060a 0%, #090c14 55%, #05060a 100%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      will-change: transform;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ambient-orb-1 {
+      top: 4%;
+      left: 6%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(29, 111, 242, 0.22) 0%, transparent 70%);
+    }
+
+    .ambient-orb-2 {
+      top: 38%;
+      right: 4%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(230, 198, 135, 0.14) 0%, transparent 70%);
+    }
+
+    .ambient-orb-3 {
+      bottom: 6%;
+      left: 14%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(29, 111, 242, 0.16) 0%, transparent 70%);
+    }
+
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d6ff2 0%, #64a8ff 50%, #e6c687 100%);
+      box-shadow: 0 0 12px rgba(29, 111, 242, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    .glass-nav {
+      background: rgba(9, 11, 18, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel {
+      background: var(--glass-surface-elevated);
+      backdrop-filter: saturate(180%) blur(26px);
+      -webkit-backdrop-filter: saturate(180%) blur(26px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: saturate(170%) blur(20px);
+      -webkit-backdrop-filter: saturate(170%) blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .glass-card-featured {
+      background: linear-gradient(155deg, rgba(26, 33, 52, 0.85) 0%, rgba(16, 20, 32, 0.78) 100%);
+      border: 1px solid var(--glass-border-gold);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 36px rgba(230, 198, 135, 0.12),
+        inset 0 1px 0 rgba(230, 198, 135, 0.35);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7e7c4 0%, #e6c687 48%, #c8a258 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .apple-btn-primary {
+      background: linear-gradient(135deg, #2578ff 0%, #165cd4 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(29, 111, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .apple-btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(29, 111, 242, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .apple-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .apple-btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .apple-btn-gold {
+      background: linear-gradient(135deg, #edd199 0%, #cfa85c 100%);
+      color: #0b0d13;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(230, 198, 135, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .apple-btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .apple-btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .apple-btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .apple-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(230, 198, 135, 0.35);
+    }
+
+    .apple-btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .apple-input {
+      background: rgba(10, 13, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f5f5f7;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .apple-input::placeholder {
+      color: #6e6e78;
+    }
+
+    .apple-input:focus {
+      outline: none;
+      background: rgba(14, 18, 28, 0.92);
+      border-color: #1d6ff2;
+      box-shadow: 0 0 0 3.5px rgba(29, 111, 242, 0.24);
+    }
+
+    .gcash-gradient {
+      background: linear-gradient(145deg, #0b4db8 0%, #1668e8 52%, #092c6e 100%);
+      border: 1px solid rgba(125, 180, 255, 0.35);
+    }
+
+    .wallet-ticket {
+      background: linear-gradient(155deg, #131724 0%, #090b12 60%, #141926 100%);
+      border: 1px solid rgba(230, 198, 135, 0.36);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(29, 111, 242, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wallet-ticket::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -25%;
+      width: 260px;
+      height: 260px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(230, 198, 135, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ticket-perforation {
+      border-top: 1.5px dashed rgba(230, 198, 135, 0.28);
+      position: relative;
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #06080d;
+      border: 1px solid rgba(230, 198, 135, 0.22);
+    }
+
+    .ticket-perforation::before {
+      left: -35px;
+    }
+
+    .ticket-perforation::after {
+      right: -35px;
+    }
+
+    .reveal-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: transform, opacity;
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.anim-ready .reveal-item.is-hidden-down {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.975);
+    }
+
+    html.anim-ready .reveal-item.is-hidden-up {
+      opacity: 0;
+      transform: translate3d(0, -26px, 0) scale(0.975);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal-item.is-visible.glass-card:hover {
+      transform: translate3d(0, -4px, 0) scale(1);
+      border-color: rgba(230, 198, 135, 0.32);
+    }
+
+    .stagger-1 { transition-delay: 40ms; }
+    .stagger-2 { transition-delay: 100ms; }
+    .stagger-3 { transition-delay: 160ms; }
+    .stagger-4 { transition-delay: 220ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item,
+      .ambient-orb,
+      .scroll-progress-bar {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableTicketArea,
+      #printableTicketArea * {
+        visibility: visible;
+      }
+      #printableTicketArea {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 440px;
+        height: fit-content;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#1d6ff2] selection:text-white">
+  <div class="scroll-progress-track">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+  <div class="ambient-mesh"></div>
+  <div id="ambientOrb1" class="ambient-orb ambient-orb-1"></div>
+  <div id="ambientOrb2" class="ambient-orb ambient-orb-2"></div>
+  <div id="ambientOrb3" class="ambient-orb ambient-orb-3"></div>
+
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl border border-[#e6c687]/30">
+      <span id="toastIcon" class="w-6 h-6 rounded-full bg-[#34c759]/20 text-[#34c759] flex items-center justify-center text-xs font-bold">&#10003;</span>
+      <span id="toastMessage" class="text-sm font-medium text-[#f5f5f7]">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="triggerLogoUpload()" title="Click to upload custom brand logo" class="w-9 h-9 rounded-full overflow-hidden border border-[#e6c687]/45 shrink-0 hover:scale-105 transition-transform shadow-md">
+          <img id="navBrandLogo" alt="METROVA.TECH Logo" class="w-full h-full object-cover">
+        </button>
+        <input type="file" id="brandLogoInput" accept="image/*" class="hidden" onchange="handleLogoFileChange(event)">
+        <a href="#overview" class="text-sm font-semibold tracking-tight text-[#f5f5f7] hover:text-[#e6c687] transition-colors truncate">
+          METROVA<span class="text-[#e6c687]">.TECH</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-[#a1a1a6]">
+        <a href="#overview" class="hover:text-[#f5f5f7] transition-colors">Overview</a>
+        <a href="#packages" class="hover:text-[#f5f5f7] transition-colors">Packages</a>
+        <a href="#checkout" class="hover:text-[#f5f5f7] transition-colors">Direct GCash &amp; Ticket</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openMyTicketsModal()" class="apple-btn-secondary px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5">
+          <span>My Tickets</span>
+          <span id="ticketCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#1d6ff2] text-white text-[10px] font-semibold">0</span>
+        </button>
+        <a href="#checkout" class="apple-btn-primary px-4 py-2 rounded-full text-xs font-medium">
+          Book Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="flex-1">
+    <section id="overview" class="pt-16 pb-14 sm:pt-24 sm:pb-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="reveal-item inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-[#e6c687] mb-6 border border-[#e6c687]/25">
+          <span class="w-2 h-2 rounded-full bg-[#34c759] shadow-[0_0_8px_#34c759]"></span>
+          <span>METROVA.TECH Web &amp; Commerce Engineering</span>
+        </div>
+
+        <h1 class="reveal-item stagger-1 text-4xl sm:text-6xl font-semibold tracking-tight text-[#f5f5f7] leading-[1.08] mb-5">
+          Websites and online stores.<br>
+          <span class="gold-gradient-text">Engineered for modern business.</span>
+        </h1>
+
+        <p class="reveal-item stagger-2 max-w-2xl mx-auto text-base sm:text-xl text-[#a1a1a6] font-normal leading-relaxed mb-9">
+          GCash &amp; card checkouts, and SSL-secured architecture crafted for shops and brands ready to scale.
+        </p>
+
+        <div class="reveal-item stagger-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#packages" class="apple-btn-primary w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-medium">
+            Explore Packages
+          </a>
+          <a href="#checkout" class="apple-btn-secondary w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-medium">
+            Direct GCash &amp; Ticket
+          </a>
+        </div>
+
+        <div id="heroStatsShowcase" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mt-14">
+          <div class="reveal-item stagger-1 glass-card rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-semibold text-[#e6c687]">SSL</div>
+            <div class="text-xs text-[#a1a1a6] mt-0.5">Encrypted Security</div>
+          </div>
+          <div class="reveal-item stagger-2 glass-card rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-semibold text-[#f5f5f7]">GCash &amp; Maya</div>
+            <div class="text-xs text-[#a1a1a6] mt-0.5">Local Checkout Ready</div>
+          </div>
+          <div class="reveal-item stagger-3 glass-card rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-semibold text-[#f5f5f7]">Mobile-First</div>
+            <div class="text-xs text-[#a1a1a6] mt-0.5">Adaptive Design</div>
+          </div>
+          <div class="reveal-item stagger-4 glass-card rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-semibold text-[#64a8ff]">Instant Pass</div>
+            <div class="text-xs text-[#a1a1a6] mt-0.5">Digital Service Ticket</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal-item text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#e6c687]">Pricing Tiers</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#f5f5f7] mt-1">
+            Transparent Packages.
+          </h2>
+          <p class="text-sm sm:text-base text-[#a1a1a6] mt-2.5">
+            Select a package tailored to your business stage. Pay 50% downpayment or full amount directly via GCash to generate your official project ticket.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <div class="reveal-item stagger-1 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">Tier 01</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#f5f5f7]">Basic</h3>
+              <p class="text-xs text-[#a1a1a6] mt-1">Essential web presence for shops &amp; portfolios.</p>
+              <div class="mt-5 mb-6">
+                <span class="text-3xl font-semibold tracking-tight text-[#f5f5f7]">₱10,000</span>
+                <span class="text-xs text-[#a1a1a6] block mt-0.5">One-time build fee</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-[#f5f5f7]/85 border-t border-white/10 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Up to 5 Pages or Products</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Mobile-Responsive Design</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Contact and Inquiry Form</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Basic SSL Security</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Free Setup</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackage('basic')" class="apple-btn-secondary w-full mt-7 py-3 rounded-2xl text-xs font-semibold">
+              Select &amp; Pay via GCash
+            </button>
+          </div>
+
+          <div class="reveal-item stagger-2 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">Tier 02</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#f5f5f7]">Starter Store</h3>
+              <p class="text-xs text-[#a1a1a6] mt-1">Launch your online store with local payments.</p>
+              <div class="mt-5 mb-6">
+                <span class="text-3xl font-semibold tracking-tight text-[#f5f5f7]">₱15,000</span>
+                <span class="text-xs text-[#a1a1a6] block mt-0.5">One-time build fee</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-[#f5f5f7]/85 border-t border-white/10 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Up to 20 Products</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Mobile-Friendly Storefront</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>GCash, Maya, and Card Payments</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Basic Admin Panel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Free 1-Year .com Domain</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackage('starter')" class="apple-btn-secondary w-full mt-7 py-3 rounded-2xl text-xs font-semibold">
+              Select &amp; Pay via GCash
+            </button>
+          </div>
+
+          <div class="reveal-item stagger-3 glass-card glass-card-featured rounded-3xl p-6 flex flex-col justify-between relative">
+            <div class="absolute -top-3 right-5">
+              <span class="px-3 py-1 rounded-full bg-gradient-to-r from-[#edd199] to-[#cfa85c] text-[#090b10] text-[10px] font-bold tracking-wide uppercase shadow-md">
+                Most Popular
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#e6c687]">Tier 03</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#f5f5f7]">Business Pro</h3>
+              <p class="text-xs text-[#a1a1a6] mt-1">Complete commerce engine for growing brands.</p>
+              <div class="mt-5 mb-6">
+                <span class="text-3xl font-semibold tracking-tight gold-gradient-text">₱28,000</span>
+                <span class="text-xs text-[#a1a1a6] block mt-0.5">One-time build fee</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-[#f5f5f7]/90 border-t border-white/10 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#e6c687] font-bold">&#10003;</span>
+                  <span>Unlimited Products and Categories</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#e6c687] font-bold">&#10003;</span>
+                  <span>Full Inventory and Order Dashboard</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#e6c687] font-bold">&#10003;</span>
+                  <span>Customer Order Tracking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#e6c687] font-bold">&#10003;</span>
+                  <span>Automated Email Receipts</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#e6c687] font-bold">&#10003;</span>
+                  <span>Basic SEO</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackage('pro')" class="apple-btn-gold w-full mt-7 py-3 rounded-2xl text-xs font-bold">
+              Select &amp; Pay via GCash
+            </button>
+          </div>
+
+          <div class="reveal-item stagger-4 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#a1a1a6]">Tier 04</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#f5f5f7]">Custom Enterprise</h3>
+              <p class="text-xs text-[#a1a1a6] mt-1">Bespoke architecture &amp; custom integrations.</p>
+              <div class="mt-5 mb-6">
+                <span class="text-3xl font-semibold tracking-tight text-[#f5f5f7]">₱50,000+</span>
+                <span class="text-xs text-[#a1a1a6] block mt-0.5">Starting base investment</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-[#f5f5f7]/85 border-t border-white/10 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Custom UI/UX Design</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Multi-Admin Accounts</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Sales Analytics and Reporting</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>Priority Support</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#64a8ff] font-bold">&#10003;</span>
+                  <span>API Integrations</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackage('enterprise')" class="apple-btn-secondary w-full mt-7 py-3 rounded-2xl text-xs font-semibold">
+              Select &amp; Pay via GCash
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout" class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal-item text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#64a8ff]">Direct Express Checkout</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#f5f5f7] mt-1">
+            Pay via GCash &amp; Get Your Ticket
+          </h2>
+          <p class="text-sm text-[#a1a1a6] mt-2">
+            Send your downpayment or full payment directly to our official GCash account below, submit your 13-digit reference number, and receive your official METROVA.TECH digital service pass.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="reveal-item stagger-1 lg:col-span-5 space-y-5">
+            <div class="gcash-gradient rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-white text-[#0b4db8] font-bold text-lg flex items-center justify-center shadow-sm">
+                    G
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold tracking-tight">GCash Express Send</div>
+                    <div class="text-[11px] text-white/80">Official Merchant Account</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/18 text-[10px] font-semibold backdrop-blur-md border border-white/20">
+                  VERIFIED
+                </span>
+              </div>
+
+              <div class="bg-black/25 backdrop-blur-md rounded-2xl p-4 border border-white/20 mb-5">
+                <div class="text-[11px] uppercase tracking-wider text-white/75">Account Name</div>
+                <div class="text-base font-semibold tracking-tight mt-0.5 text-[#f7e7c4]">JAMES MARK METILA</div>
+
+                <div class="text-[11px] uppercase tracking-wider text-white/75 mt-3.5">GCash Mobile Number</div>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span id="gcashAccountNumber" class="text-2xl font-bold tracking-wider">09269946110</span>
+                  <button type="button" onclick="copyGcashNumber()" class="px-3.5 py-1.5 rounded-xl bg-white text-[#0b4db8] text-xs font-semibold hover:bg-white/90 active:scale-95 transition-all shadow-sm shrink-0">
+                    Copy Number
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-white/95 rounded-2xl p-4 text-[#11131a] flex items-center gap-4">
+                <div class="w-20 h-20 shrink-0 rounded-xl bg-[#eef3fb] p-2 border border-black/10 flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="w-full h-full text-[#0b4db8]" fill="currentColor">
+                    <rect x="8" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="15" y="15" width="12" height="12" rx="2"/>
+                    <rect x="66" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="73" y="15" width="12" height="12" rx="2"/>
+                    <rect x="8" y="66" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="15" y="73" width="12" height="12" rx="2"/>
+                    <rect x="44" y="10" width="8" height="8"/>
+                    <rect x="44" y="24" width="8" height="14"/>
+                    <rect x="10" y="44" width="14" height="8"/>
+                    <rect x="30" y="44" width="12" height="8"/>
+                    <rect x="48" y="44" width="10" height="10" rx="2"/>
+                    <rect x="64" y="44" width="12" height="8"/>
+                    <rect x="82" y="44" width="10" height="14"/>
+                    <rect x="44" y="64" width="8" height="12"/>
+                    <rect x="58" y="64" width="14" height="8"/>
+                    <rect x="78" y="68" width="14" height="8"/>
+                    <rect x="44" y="82" width="16" height="10"/>
+                    <rect x="68" y="82" width="24" height="10"/>
+                  </svg>
+                </div>
+                <div class="text-xs">
+                  <div class="font-semibold text-[#0b1324]">Scan or Send via GCash App</div>
+                  <p class="text-[#4a5568] mt-1 leading-relaxed">
+                    Open GCash &rarr; Send Money &rarr; Express Send to <strong class="text-[#0b1324]">09269946110</strong> (JAMES MARK METILA), then enter your 13-digit Reference No. on the form.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 text-xs text-[#a1a1a6] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-semibold text-[#f5f5f7]">Direct Support &amp; Inquiries</div>
+                <div class="mt-0.5">
+                  <a href="mailto:jeyememe@gmail.com" class="hover:text-[#e6c687] transition-colors">jeyememe@gmail.com</a>
+                  &bull;
+                  <a href="tel:09269946110" class="hover:text-[#e6c687] transition-colors">09269946110</a>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#34c759]/15 text-[#34c759] font-semibold text-[11px] border border-[#34c759]/25">Active</span>
+            </div>
+          </div>
+
+          <div class="reveal-item stagger-2 lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8">
+            <form id="ticketBookingForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="packageSelect" class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Selected Package</label>
+                  <select id="packageSelect" onchange="updateCalculatedAmount()" class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                    <option value="basic">Basic — ₱10,000</option>
+                    <option value="starter">Starter Store — ₱15,000</option>
+                    <option value="pro" selected>Business Pro — ₱28,000 (Most Popular)</option>
+                    <option value="enterprise">Custom Enterprise — ₱50,000+</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Payment Option</label>
+                  <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white/[0.06] border border-white/10">
+                    <button type="button" id="optDownpayment" onclick="setPaymentMode('downpayment')" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-[#1d6ff2] text-white shadow-sm transition-all">
+                      50% Downpayment
+                    </button>
+                    <button type="button" id="optFull" onclick="setPaymentMode('full')" class="py-1.5 px-2.5 rounded-lg text-xs font-medium text-[#a1a1a6] hover:text-white transition-all">
+                      100% Full
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#1d6ff2]/12 border border-[#1d6ff2]/30 p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-medium text-[#f5f5f7]" id="amountBreakdownLabel">50% Downpayment to Start Project</div>
+                  <div class="text-xs text-[#a1a1a6] mt-0.5" id="packagePriceSubtext">Total Package Value: ₱28,000</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-2xl font-bold tracking-tight gold-gradient-text" id="payableAmountDisplay">₱14,000</div>
+                  <div class="text-[11px] font-medium text-[#a1a1a6]">Amount to Send</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="clientName" class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Full Name</label>
+                  <input type="text" id="clientName" maxlength="80" required placeholder="Juan Dela Cruz" class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                  <label for="businessName" class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Business / Shop Name</label>
+                  <input type="text" id="businessName" maxlength="80" required placeholder="Manila Coffee Co." class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="clientEmail" class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Email Address</label>
+                  <input type="email" id="clientEmail" maxlength="120" required placeholder="you@business.com" class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                  <label for="clientPhone" class="block text-xs font-semibold text-[#f5f5f7] mb-1.5">Mobile Number</label>
+                  <input type="tel" id="clientPhone" maxlength="20" required placeholder="0917 123 4567" class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gcashRef" class="block text-xs font-semibold text-[#f5f5f7]">GCash Reference Number (13 Digits)</label>
+                  <span id="refCounter" class="text-[11px] font-medium text-[#e6c687]">0 / 13 digits</span>
+                </div>
+                <input type="text" id="gcashRef" inputmode="numeric" maxlength="13" required placeholder="e.g. 9014827364512" oninput="handleRefInput(this)" class="apple-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-wider">
+                <p id="refErrorMsg" class="text-xs text-[#ff453a] mt-1.5 hidden">Please enter a valid 13-digit GCash Reference Number.</p>
+              </div>
+
+              <button type="submit" id="submitTicketBtn" class="apple-btn-primary w-full py-3.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2">
+                <span id="submitBtnLabel">Verify GCash &amp; Generate Service Ticket</span>
+                <span>&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="reveal-item border-t border-white/10 py-10 px-4 sm:px-6 mt-8 bg-black/30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a1a6]">
+      <div class="flex items-center gap-2.5">
+        <img id="footerBrandLogo" alt="METROVA.TECH Logo" class="w-7 h-7 rounded-full object-cover border border-[#e6c687]/40">
+        <span class="font-semibold text-[#f5f5f7]">METROVA<span class="text-[#e6c687]">.TECH</span>&copy;</span>
+      </div>
+      <div class="text-center">
+        Email: <a href="mailto:jeyememe@gmail.com" class="text-[#f5f5f7] hover:text-[#e6c687] transition-colors">jeyememe@gmail.com</a>
+        &bull;
+        Phone / GCash: <a href="tel:09269946110" class="text-[#f5f5f7] hover:text-[#e6c687] transition-colors">09269946110</a>
+      </div>
+      <div>All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div id="ticketModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl">
+      <div id="printableTicketArea" class="wallet-ticket rounded-3xl p-6 sm:p-7">
+        <div class="flex items-center justify-between mb-5 relative z-10">
+          <div class="flex items-center gap-2.5">
+            <img id="ticketBrandLogo" alt="METROVA.TECH Logo" class="w-8 h-8 rounded-full object-cover border border-[#e6c687]/45">
+            <div>
+              <div class="text-xs font-semibold tracking-wide text-white">METROVA<span class="text-[#e6c687]">.TECH</span></div>
+              <div class="text-[10px] text-white/60">OFFICIAL DIGITAL SERVICE PASS</div>
+            </div>
+          </div>
+          <span id="ticketBadgeStatus" class="px-2.5 py-1 rounded-full bg-[#34c759]/20 text-[#34c759] border border-[#34c759]/35 text-[10px] font-semibold tracking-wide">
+            GCASH SUBMITTED
+          </span>
+        </div>
+
+        <div class="mb-5 relative z-10">
+          <div class="text-[11px] uppercase tracking-wider text-white/55">Selected Package</div>
+          <div class="text-2xl font-bold tracking-tight text-white mt-0.5" id="ticketPkgName">Business Pro</div>
+          <div class="text-xs text-[#e6c687] font-medium mt-0.5" id="ticketPayStatus">50% Downpayment — ₱14,000</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5 text-xs bg-white/[0.05] rounded-2xl p-4 border border-white/10 relative z-10">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/50">Ticket ID</div>
+            <div class="font-mono font-semibold text-white mt-0.5" id="ticketIdVal">MTV-2026-0000</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/50">GCash Ref #</div>
+            <div class="font-mono font-semibold text-[#64a8ff] mt-0.5" id="ticketRefVal">0000000000000</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/50">Client / Business</div>
+            <div class="font-medium text-white mt-0.5 truncate" id="ticketClientVal">Client Name</div>
+            <div class="text-[11px] text-white/65 truncate" id="ticketBizVal">Business Name</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-white/50">Issued Timestamp</div>
+            <div class="font-medium text-white mt-0.5" id="ticketDateVal">Nov 30, 2026</div>
+          </div>
+          <div class="col-span-2 pt-2 border-t border-white/10">
+            <div class="text-[10px] uppercase tracking-wider text-white/50">Cryptographic Signature (HMAC / SHA-256)</div>
+            <div class="font-mono text-[11px] text-[#e6c687] mt-0.5 tracking-wider break-all" id="ticketSigVal">0000000000000000</div>
+          </div>
+        </div>
+
+        <div class="ticket-perforation my-6"></div>
+
+        <div class="flex items-center justify-between gap-4 relative z-10">
+          <div class="text-[11px] text-white/75 space-y-1">
+            <div class="font-semibold text-[#e6c687]">Priority Onboarding Pass</div>
+            <div>GCash Recipient: JAMES MARK METILA</div>
+            <div class="text-white/55 pt-1">Email: jeyememe@gmail.com</div>
+            <div class="text-white/55">Phone: 09269946110</div>
+          </div>
+
+          <div class="w-20 h-20 rounded-xl bg-white p-2 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full text-[#0b0d13]" fill="currentColor">
+              <rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="14" y="14" width="12" height="12"/>
+              <rect x="66" y="6" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="74" y="14" width="12" height="12"/>
+              <rect x="6" y="66" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+              <rect x="14" y="74" width="12" height="12"/>
+              <rect x="44" y="8" width="12" height="8"/>
+              <rect x="44" y="22" width="8" height="16"/>
+              <rect x="8" y="44" width="16" height="8"/>
+              <rect x="30" y="44" width="24" height="8"/>
+              <rect x="62" y="44" width="12" height="12"/>
+              <rect x="80" y="44" width="12" height="8"/>
+              <rect x="44" y="62" width="10" height="14"/>
+              <rect x="60" y="64" width="14" height="8"/>
+              <rect x="80" y="62" width="12" height="14"/>
+              <rect x="44" y="82" width="20" height="10"/>
+              <rect x="70" y="82" width="22" height="10"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print glass-panel rounded-2xl p-3 mt-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="window.print()" class="apple-btn-primary flex-1 py-2.5 rounded-xl text-xs font-semibold">
+          Print / Save PDF Ticket
+        </button>
+        <button type="button" onclick="copyTicketDetails()" class="apple-btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold">
+          Copy Info
+        </button>
+        <button type="button" onclick="closeTicketModal()" class="apple-btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="myTicketsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-semibold text-[#f5f5f7]">My Service Tickets</h3>
+          <p class="text-xs text-[#a1a1a6]">Verified passes stored on your device</p>
+        </div>
+        <button type="button" onclick="closeMyTicketsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-semibold">
+          &times;
+        </button>
+      </div>
+
+      <div id="savedTicketsList" class="py-4 space-y-3 overflow-y-auto flex-1"></div>
+
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#a1a1a6]">
+        <span>METROVA.TECH Support: 09269946110</span>
+        <button type="button" onclick="closeMyTicketsModal()" class="apple-btn-primary px-4 py-2 rounded-full font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_LOGO_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<defs>' +
+      '<radialGradient id="catBg" cx="35%" cy="22%" r="82%">' +
+      '<stop offset="0%" stop-color="#1a3366"/>' +
+      '<stop offset="55%" stop-color="#090e1c"/>' +
+      '<stop offset="100%" stop-color="#05060a"/>' +
+      '</radialGradient>' +
+      '<linearGradient id="catGold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f7e7c4"/>' +
+      '<stop offset="50%" stop-color="#e6c687"/>' +
+      '<stop offset="100%" stop-color="#b88e44"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="catBlue" x1="0%" y1="100%" x2="100%" y2="0%">' +
+      '<stop offset="0%" stop-color="#1d6ff2"/>' +
+      '<stop offset="100%" stop-color="#64b5ff"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="catFur" x1="0%" y1="0%" x2="0%" y2="100%">' +
+      '<stop offset="0%" stop-color="#222a3d"/>' +
+      '<stop offset="60%" stop-color="#121724"/>' +
+      '<stop offset="100%" stop-color="#090c14"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      '<rect width="120" height="120" rx="60" fill="url(#catBg)"/>' +
+      '<circle cx="60" cy="60" r="55" fill="none" stroke="url(#catGold)" stroke-width="2" stroke-opacity="0.72"/>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="url(#catBlue)" stroke-width="0.9" stroke-opacity="0.45"/>' +
+      '<path d="M29 52 L25 22 L47 36 Z" fill="url(#catFur)" stroke="url(#catGold)" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M31 46 L29 29 L42 38 Z" fill="url(#catBlue)" fill-opacity="0.42"/>' +
+      '<path d="M91 52 L95 22 L73 36 Z" fill="url(#catFur)" stroke="url(#catGold)" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M89 46 L91 29 L78 38 Z" fill="url(#catBlue)" fill-opacity="0.42"/>' +
+      '<path d="M30 62 C29 44 43 34 60 34 C77 34 91 44 90 62 C89 81 76 93 60 95 C44 93 31 81 30 62 Z" fill="url(#catFur)" stroke="url(#catGold)" stroke-width="2"/>' +
+      '<path d="M48 36 L60 44 L72 36" fill="none" stroke="url(#catGold)" stroke-width="1.3" stroke-opacity="0.8"/>' +
+      '<path d="M60 35 L60 51" fill="none" stroke="url(#catBlue)" stroke-width="1.4"/>' +
+      '<circle cx="60" cy="49" r="2.2" fill="#64b5ff"/>' +
+      '<path d="M33 56 L53 59 L51 66 L35 64 Z" fill="#070b14" stroke="url(#catBlue)" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<ellipse cx="44" cy="60.5" rx="4.2" ry="2.6" fill="#64b5ff"/>' +
+      '<ellipse cx="44" cy="60.5" rx="1.4" ry="2.3" fill="#05060a"/>' +
+      '<path d="M87 56 L67 59 L69 66 L85 64 Z" fill="#070b14" stroke="url(#catGold)" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<ellipse cx="76" cy="60.5" rx="4.2" ry="2.6" fill="#e6c687"/>' +
+      '<ellipse cx="76" cy="60.5" rx="1.4" ry="2.3" fill="#05060a"/>' +
+      '<path d="M53 60 L67 60" stroke="url(#catGold)" stroke-width="1.3"/>' +
+      '<path d="M35 70 L43 73 L46 79" fill="none" stroke="url(#catGold)" stroke-width="1.1" stroke-opacity="0.7"/>' +
+      '<path d="M85 70 L77 73 L74 79" fill="none" stroke="url(#catBlue)" stroke-width="1.1" stroke-opacity="0.8"/>' +
+      '<path d="M56 73 L64 73 L60 78 Z" fill="url(#catGold)"/>' +
+      '<path d="M60 78 L60 83 M53 84 Q60 88 67 84" fill="none" stroke="url(#catGold)" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M21 71 L38 74 M19 77 L37 78 M99 71 L82 74 M101 77 L83 78" fill="none" stroke="url(#catBlue)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"/>' +
+      '<path d="M40 93 Q60 101 80 93" fill="none" stroke="url(#catBlue)" stroke-width="2.2" stroke-linecap="round"/>' +
+      '</svg>'
+    );
+
+    const LOGO_STORAGE_KEY = 'metrova_custom_brand_logo_v3';
+    const STORAGE_KEY = 'metrova_service_tickets_v2';
+    const TICKETS_API_ENDPOINT = '/api/tickets';
+
+    const PACKAGES = {
+      basic: { name: 'Basic', price: 10000, label: '₱10,000' },
+      starter: { name: 'Starter Store', price: 15000, label: '₱15,000' },
+      pro: { name: 'Business Pro', price: 28000, label: '₱28,000' },
+      enterprise: { name: 'Custom Enterprise', price: 50000, label: '₱50,000+' }
+    };
+
+    let paymentMode = 'downpayment';
+    let activeTicket = null;
+    let lastSubmitTimestamp = 0;
+
+    function sanitizePlainText(value, maxLen) {
+      return String(value || '')
+        .replace(/[<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen);
+    }
+
+    async function computeClientSha256(payloadText) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(payloadText);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(function (b) { return b.toString(16).padStart(2, '0'); })
+          .join('')
+          .slice(0, 16)
+          .toUpperCase();
+      }
+      return 'LOCAL-' + Math.random().toString(16).slice(2, 12).toUpperCase();
+    }
+
+    function applyBrandLogo(src) {
+      const logoSrc = src || DEFAULT_LOGO_DATA_URI;
+      ['navBrandLogo', 'ticketBrandLogo', 'footerBrandLogo'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.onerror = function () {
+            el.onerror = null;
+            el.src = DEFAULT_LOGO_DATA_URI;
+          };
+          el.src = logoSrc;
+        }
+      });
+    }
+
+    function loadSavedBrandLogo() {
+      try {
+        const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+        applyBrandLogo(saved || DEFAULT_LOGO_DATA_URI);
+      } catch (e) {
+        applyBrandLogo(DEFAULT_LOGO_DATA_URI);
+      }
+    }
+
+    function triggerLogoUpload() {
+      const input = document.getElementById('brandLogoInput');
+      if (input) input.click();
+    }
+
+    function compressImageToAvatarDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const targetSize = 192;
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          callback(compressedDataUrl);
+        };
+        img.onerror = function () {
+          showToast('Unable to read image file');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleLogoFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file');
+        event.target.value = '';
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Image must be smaller than 8MB');
+        event.target.value = '';
+        return;
+      }
+      compressImageToAvatarDataUrl(file, function (optimizedDataUrl) {
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, optimizedDataUrl);
+        } catch (err) {
+          showToast('Applied logo for current session');
+        }
+        applyBrandLogo(optimizedDataUrl);
+        showToast('Custom brand logo updated');
+      });
+      event.target.value = '';
+    }
+
+    function formatPeso(num) {
+      return '₱' + num.toLocaleString('en-PH');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function copyGcashNumber() {
+      copyTextFallback('09269946110');
+      showToast('GCash 09269946110 (JAMES MARK METILA) copied');
+    }
+
+    function selectPackage(pkgKey) {
+      const selectEl = document.getElementById('packageSelect');
+      selectEl.value = pkgKey;
+      updateCalculatedAmount();
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+      showToast(PACKAGES[pkgKey].name + ' selected');
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      const btnDown = document.getElementById('optDownpayment');
+      const btnFull = document.getElementById('optFull');
+
+      if (mode === 'downpayment') {
+        btnDown.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-[#1d6ff2] text-white shadow-sm transition-all';
+        btnFull.className = 'py-1.5 px-2.5 rounded-lg text-xs font-medium text-[#a1a1a6] hover:text-white transition-all';
+      } else {
+        btnFull.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-[#1d6ff2] text-white shadow-sm transition-all';
+        btnDown.className = 'py-1.5 px-2.5 rounded-lg text-xs font-medium text-[#a1a1a6] hover:text-white transition-all';
+      }
+      updateCalculatedAmount();
+    }
+
+    function updateCalculatedAmount() {
+      const pkgKey = document.getElementById('packageSelect').value;
+      const pkg = PACKAGES[pkgKey];
+      const payable = paymentMode === 'downpayment' ? Math.round(pkg.price * 0.5) : pkg.price;
+
+      document.getElementById('payableAmountDisplay').textContent = formatPeso(payable);
+      document.getElementById('packagePriceSubtext').textContent = 'Total Package Value: ' + pkg.label;
+      document.getElementById('amountBreakdownLabel').textContent =
+        paymentMode === 'downpayment'
+          ? '50% Downpayment to Start Project'
+          : '100% Full Payment (Priority Queue)';
+    }
+
+    function handleRefInput(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 13);
+      document.getElementById('refCounter').textContent = input.value.length + ' / 13 digits';
+      const errEl = document.getElementById('refErrorMsg');
+      if (input.value.length === 13 && errEl) {
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function getSavedTickets() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTicketToStorage(ticket) {
+      const tickets = getSavedTickets();
+      tickets.unshift(ticket);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+      updateTicketBadge();
+    }
+
+    function updateTicketBadge() {
+      const count = getSavedTickets().length;
+      document.getElementById('ticketCountBadge').textContent = count;
+    }
+
+    function generateFallbackTicketId() {
+      const randomHex = Math.floor(0x100000 + Math.random() * 0x8fffff).toString(16).toUpperCase();
+      return 'MTV-' + randomHex;
+    }
+
+    function renderTicketModal(ticket) {
+      activeTicket = ticket;
+      document.getElementById('ticketPkgName').textContent = ticket.packageName;
+      document.getElementById('ticketPayStatus').textContent = ticket.paymentSummary;
+      document.getElementById('ticketIdVal').textContent = ticket.ticketId;
+      document.getElementById('ticketRefVal').textContent = ticket.gcashRef;
+      document.getElementById('ticketClientVal').textContent = ticket.clientName;
+      document.getElementById('ticketBizVal').textContent = ticket.businessName;
+      document.getElementById('ticketDateVal').textContent = ticket.timestamp;
+      document.getElementById('ticketSigVal').textContent = ticket.signature || 'VERIFIED-PASS';
+      document.getElementById('ticketBadgeStatus').textContent =
+        ticket.source === 'server' ? 'SERVER VERIFIED' : 'GCASH SUBMITTED';
+
+      const modal = document.getElementById('ticketModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTicketModal() {
+      const modal = document.getElementById('ticketModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTicketDetails() {
+      if (!activeTicket) return;
+      const summary = [
+        'METROVA.TECH SERVICE TICKET',
+        'Ticket ID: ' + activeTicket.ticketId,
+        'Signature: ' + (activeTicket.signature || 'N/A'),
+        'Package: ' + activeTicket.packageName,
+        'Payment: ' + activeTicket.paymentSummary,
+        'GCash Ref #: ' + activeTicket.gcashRef,
+        'GCash Recipient: JAMES MARK METILA (09269946110)',
+        'Client: ' + activeTicket.clientName + ' (' + activeTicket.businessName + ')',
+        'Timestamp: ' + activeTicket.timestamp,
+        'Support Email: jeyememe@gmail.com'
+      ].join('\n');
+      copyTextFallback(summary);
+      showToast('Ticket details copied');
+    }
+
+    function openMyTicketsModal() {
+      const listEl = document.getElementById('savedTicketsList');
+      const tickets = getSavedTickets();
+
+      while (listEl.firstChild) {
+        listEl.removeChild(listEl.firstChild);
+      }
+
+      if (tickets.length === 0) {
+        const emptyWrap = document.createElement('div');
+        emptyWrap.className = 'text-center py-10';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-sm font-semibold text-[#f5f5f7]';
+        titleEl.textContent = 'No service tickets yet';
+
+        const descEl = document.createElement('p');
+        descEl.className = 'text-xs text-[#a1a1a6] mt-1';
+        descEl.textContent = 'Complete a GCash transfer and submit your 13-digit reference number to generate your digital ticket.';
+
+        emptyWrap.appendChild(titleEl);
+        emptyWrap.appendChild(descEl);
+        listEl.appendChild(emptyWrap);
+      } else {
+        tickets.forEach(function (t, idx) {
+          const card = document.createElement('div');
+          card.className = 'glass-card rounded-2xl p-4 flex items-center justify-between gap-3';
+
+          const infoCol = document.createElement('div');
+          infoCol.className = 'min-w-0';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center gap-2';
+
+          const idSpan = document.createElement('span');
+          idSpan.className = 'font-mono text-xs font-bold text-[#e6c687]';
+          idSpan.textContent = t.ticketId;
+
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#34c759]/15 text-[#34c759] font-semibold border border-[#34c759]/25';
+          badgeSpan.textContent = t.source === 'server' ? 'VERIFIED' : 'GCASH';
+
+          topRow.appendChild(idSpan);
+          topRow.appendChild(badgeSpan);
+
+          const pkgDiv = document.createElement('div');
+          pkgDiv.className = 'text-sm font-semibold text-[#f5f5f7] mt-1';
+          pkgDiv.textContent = t.packageName + ' • ' + t.amountFormatted;
+
+          const bizDiv = document.createElement('div');
+          bizDiv.className = 'text-xs text-[#a1a1a6] truncate';
+          bizDiv.textContent = t.businessName + ' • Ref: ' + t.gcashRef;
+
+          const timeDiv = document.createElement('div');
+          timeDiv.className = 'text-[11px] text-[#6e6e78] mt-0.5';
+          timeDiv.textContent = t.timestamp;
+
+          infoCol.appendChild(topRow);
+          infoCol.appendChild(pkgDiv);
+          infoCol.appendChild(bizDiv);
+          infoCol.appendChild(timeDiv);
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'apple-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0';
+          openBtn.textContent = 'Open Pass';
+          openBtn.addEventListener('click', function () {
+            viewSavedTicket(idx);
+          });
+
+          card.appendChild(infoCol);
+          card.appendChild(openBtn);
+          listEl.appendChild(card);
+        });
+      }
+
+      const modal = document.getElementById('myTicketsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMyTicketsModal() {
+      const modal = document.getElementById('myTicketsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function viewSavedTicket(index) {
+      const tickets = getSavedTickets();
+      if (tickets[index]) {
+        closeMyTicketsModal();
+        renderTicketModal(tickets[index]);
+      }
+    }
+
+    async function verifyTicketWithBackend(payload) {
+      try {
+        const response = await fetch(TICKETS_API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          return { mode: 'fallback' };
+        }
+
+        const data = await response.json();
+        if (!response.ok) {
+          return { mode: 'rejected', error: data.error || 'Server verification rejected.' };
+        }
+
+        return { mode: 'server', data: data };
+      } catch (err) {
+        return { mode: 'fallback' };
+      }
+    }
+
+    document.getElementById('ticketBookingForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const errEl = document.getElementById('refErrorMsg');
+      const submitBtn = document.getElementById('submitTicketBtn');
+      const btnLabel = document.getElementById('submitBtnLabel');
+
+      const nowMs = Date.now();
+      if (nowMs - lastSubmitTimestamp < 12000) {
+        const waitSec = Math.ceil((12000 - (nowMs - lastSubmitTimestamp)) / 1000);
+        errEl.textContent = 'Security cooldown active. Please wait ' + waitSec + 's before submitting again.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const refVal = document.getElementById('gcashRef').value.trim();
+      if (!/^\d{13}$/.test(refVal)) {
+        errEl.textContent = 'Please enter a valid 13-digit GCash Reference Number.';
+        errEl.classList.remove('hidden');
+        document.getElementById('gcashRef').focus();
+        return;
+      }
+
+      const existingTickets = getSavedTickets();
+      const duplicateLocal = existingTickets.some(function (item) {
+        return item.gcashRef === refVal;
+      });
+      if (duplicateLocal) {
+        errEl.textContent = 'This GCash reference number has already been submitted.';
+        errEl.classList.remove('hidden');
+        document.getElementById('gcashRef').focus();
+        return;
+      }
+
+      const cleanClientName = sanitizePlainText(document.getElementById('clientName').value, 80);
+      const cleanBusinessName = sanitizePlainText(document.getElementById('businessName').value, 80);
+      const cleanEmail = sanitizePlainText(document.getElementById('clientEmail').value, 120);
+      const cleanPhone = sanitizePlainText(document.getElementById('clientPhone').value, 20);
+
+      if (!cleanClientName || !cleanBusinessName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        errEl.textContent = 'Please fill out all fields with valid contact information.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      btnLabel.textContent = 'Verifying GCash Reference...';
+
+      const pkgKey = document.getElementById('packageSelect').value;
+      const pkg = PACKAGES[pkgKey];
+      const payable = paymentMode === 'downpayment' ? Math.round(pkg.price * 0.5) : pkg.price;
+      const amountFormatted = formatPeso(payable);
+      const modeText = paymentMode === 'downpayment' ? '50% Downpayment' : '100% Full Payment';
+
+      const apiOutcome = await verifyTicketWithBackend({
+        name: cleanClientName,
+        businessName: cleanBusinessName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        reference: refVal,
+        packageName: pkg.name,
+        amount: payable
+      });
+
+      submitBtn.disabled = false;
+      btnLabel.textContent = 'Verify GCash & Generate Service Ticket';
+
+      if (apiOutcome.mode === 'rejected') {
+        errEl.textContent = apiOutcome.error;
+        errEl.classList.remove('hidden');
+        showToast('Verification blocked by server');
+        return;
+      }
+
+      lastSubmitTimestamp = Date.now();
+
+      const now = new Date();
+      const timestamp = now.toLocaleString('en-PH', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+
+      let ticketId = generateFallbackTicketId();
+      let signature = await computeClientSha256(ticketId + ':' + refVal + ':' + cleanEmail + ':' + pkg.name);
+      let source = 'local';
+
+      if (apiOutcome.mode === 'server' && apiOutcome.data) {
+        ticketId = apiOutcome.data.ticketId || ticketId;
+        signature = apiOutcome.data.signature || signature;
+        source = 'server';
+      }
+
+      const newTicket = {
+        ticketId: ticketId,
+        signature: signature,
+        source: source,
+        packageKey: pkgKey,
+        packageName: pkg.name,
+        amountFormatted: amountFormatted,
+        paymentSummary: modeText + ' — ' + amountFormatted,
+        clientName: cleanClientName,
+        businessName: cleanBusinessName,
+        clientEmail: cleanEmail,
+        clientPhone: cleanPhone,
+        gcashRef: refVal,
+        timestamp: timestamp
+      };
+
+      saveTicketToStorage(newTicket);
+      renderTicketModal(newTicket);
+      this.reset();
+      document.getElementById('packageSelect').value = pkgKey;
+      updateCalculatedAmount();
+      document.getElementById('refCounter').textContent = '0 / 13 digits';
+      showToast('Service Ticket ' + newTicket.ticketId + ' generated');
+    });
+
+    function initBidirectionalSwipeAnimations() {
+      const rootEl = document.documentElement;
+      const revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal-item'));
+      const progressBar = document.getElementById('scrollProgressBar');
+      const orb1 = document.getElementById('ambientOrb1');
+      const orb2 = document.getElementById('ambientOrb2');
+      const orb3 = document.getElementById('ambientOrb3');
+      const heroShowcase = document.getElementById('heroStatsShowcase');
+
+      let scrollDirection = 'down';
+      let lastScrollY = window.scrollY || 0;
+      let touchStartY = 0;
+      let rafPending = false;
+
+      if (!('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+
+      rootEl.classList.add('anim-ready');
+
+      function setDirection(dir) {
+        if (scrollDirection !== dir) {
+          scrollDirection = dir;
+          rootEl.setAttribute('data-scroll-dir', dir);
+        }
+      }
+
+      function updateScrollVisuals() {
+        const currentY = window.scrollY || 0;
+        const delta = currentY - lastScrollY;
+
+        if (Math.abs(delta) > 2) {
+          setDirection(delta > 0 ? 'down' : 'up');
+          lastScrollY = currentY;
+        }
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (currentY / docHeight) * 100)) : 0;
+        if (progressBar) {
+          progressBar.style.width = progress.toFixed(2) + '%';
+        }
+
+        if (orb1) orb1.style.transform = 'translate3d(0, ' + (currentY * -0.12).toFixed(1) + 'px, 0)';
+        if (orb2) orb2.style.transform = 'translate3d(0, ' + (currentY * 0.09).toFixed(1) + 'px, 0)';
+        if (orb3) orb3.style.transform = 'translate3d(0, ' + (currentY * -0.07).toFixed(1) + 'px, 0)';
+
+        if (heroShowcase && currentY < 640) {
+          const offset = Math.min(18, currentY * 0.035);
+          heroShowcase.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+        }
+
+        rafPending = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!rafPending) {
+          window.requestAnimationFrame(updateScrollVisuals);
+          rafPending = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) > 2) {
+          setDirection(e.deltaY > 0 ? 'down' : 'up');
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 0) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches.length > 0) {
+          const currentTouchY = e.touches[0].clientY;
+          const swipeDelta = touchStartY - currentTouchY;
+          if (Math.abs(swipeDelta) > 6) {
+            setDirection(swipeDelta > 0 ? 'down' : 'up');
+            touchStartY = currentTouchY;
+          }
+        }
+      }, { passive: true });
+
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          const target = entry.target;
+          if (entry.isIntersecting) {
+            target.classList.remove('is-hidden-down', 'is-hidden-up');
+            target.classList.add('is-visible');
+          } else {
+            const rect = target.getBoundingClientRect();
+            const viewportH = window.innerHeight || document.documentElement.clientHeight;
+            target.classList.remove('is-visible', 'is-hidden-down', 'is-hidden-up');
+            if (rect.top >= viewportH * 0.85) {
+              target.classList.add('is-hidden-down');
+            } else if (rect.bottom <= viewportH * 0.15) {
+              target.classList.add('is-hidden-up');
+            } else {
+              target.classList.add(scrollDirection === 'down' ? 'is-hidden-down' : 'is-hidden-up');
+            }
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px'
+      });
+
+      revealItems.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < viewportH && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        } else {
+          el.classList.add(rect.top >= viewportH ? 'is-hidden-down' : 'is-hidden-up');
+        }
+        revealObserver.observe(el);
+      });
+
+      setTimeout(function () {
+        revealItems.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          const viewportH = window.innerHeight || document.documentElement.clientHeight;
+          if (rect.top < viewportH && rect.bottom > 0) {
+            el.classList.remove('is-hidden-down', 'is-hidden-up');
+            el.classList.add('is-visible');
+          }
+        });
+      }, 900);
+
+      updateScrollVisuals();
+    }
+
+    loadSavedBrandLogo();
+    updateCalculatedAmount();
+    updateTicketBadge();
+    initBidirectionalSwipeAnimations();
+  </script>
+</body>
+</html>
